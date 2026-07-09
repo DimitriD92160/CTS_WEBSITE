@@ -1,0 +1,102 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaEtude from '../../components/CtaEtude.astro';
+
+const faq = [
+  {
+    q: "Puis-je changer d'assurance de prêt à tout moment ?",
+    r: "Oui. Depuis la loi Lemoine (2022), vous pouvez résilier votre assurance emprunteur à tout moment, sans attendre la date anniversaire du contrat, à condition de présenter un contrat aux garanties équivalentes. Nous nous chargeons de la comparaison et des démarches de substitution.",
+  },
+  {
+    q: "Ma banque peut-elle refuser l'assurance que j'ai choisie ailleurs ?",
+    r: "Non, tant que le contrat proposé présente un niveau de garanties équivalent à celui exigé par la banque (loi Lagarde de 2010 pour la souscription, loi Lemoine pour la substitution). La banque ne peut ni modifier le taux de votre prêt, ni facturer de frais pour cette délégation.",
+  },
+  {
+    q: "Quelle économie puis-je espérer ?",
+    r: "Selon votre âge, votre profil et votre contrat actuel, le coût peut varier du simple au double entre le contrat groupe de la banque et un contrat délégué — sur la durée d'un prêt, l'économie se chiffre souvent en milliers d'euros.",
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.r },
+  })),
+};
+---
+
+<Base
+  titre="Assurance de prêt immobilier : jusqu'à 50 % d'économie | Crédit Taux Service"
+  description="Délégation ou changement d'assurance emprunteur (lois Lagarde et Lemoine) : nous comparons les contrats et négocions des garanties équivalentes au meilleur prix."
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <nav class="fil-ariane" aria-label="Fil d'Ariane">
+      <a href="/">Accueil</a> › <span>Nos offres</span> › <span aria-current="page">Assurance de prêt</span>
+    </nav>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Nos offres</span>
+      <h1>Assurance de prêt : le second levier d'économie de votre crédit</h1>
+      <p class="accroche">
+        L'assurance emprunteur peut varier du simple au double selon les contrats, à garanties égales.
+        Vous avez le choix de votre assureur — nous le faisons jouer pour vous.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--carte">
+    <div class="container grille grille--2">
+      <div>
+        <h2>Votre droit au choix</h2>
+        <p>
+          La <b>loi Lagarde (2010)</b> vous permet de souscrire une assurance différente de celle proposée par
+          la banque prêteuse dès la mise en place du prêt. La <b>loi Lemoine (2022)</b> va plus loin : vous
+          pouvez désormais <b>changer d'assurance à tout moment</b>, même sur un prêt en cours, sans frais ni
+          pénalité.
+        </p>
+        <p>
+          Comme il n'est jamais simple de comparer les contrats, leurs garanties et leurs exclusions,
+          nous nous en chargeons.
+        </p>
+      </div>
+      <div>
+        <h2>Notre accompagnement</h2>
+        <ul class="liste-check">
+          <li>Évaluation du coût réel de votre assurance actuelle</li>
+          <li>Détermination de la couverture la plus adaptée à votre situation (décès, PTIA, ITT, IPT…)</li>
+          <li>Comparaison des meilleurs contrats du marché à garanties équivalentes</li>
+          <li>Mise en place et suivi complet du dossier, y compris les démarches de substitution auprès de votre banque</li>
+        </ul>
+        <p>
+          <a class="btn btn--orange" href="/nos-offres/demande-d-une-etude-en-ligne/">Comparer mon assurance</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Questions fréquentes</h2>
+      {faq.map((f) => (
+        <details class="faq">
+          <summary>{f.q}</summary>
+          <p>{f.r}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <CtaEtude />
+</Base>
+
+<style>
+  .faq { background: var(--carte); border: 1px solid var(--ligne); border-radius: 10px; padding: 4px 20px; margin: 10px 0; max-width: 800px; }
+  .faq summary { font-weight: 700; color: var(--encre); cursor: pointer; padding: 12px 0; }
+  .faq p { padding-bottom: 12px; }
+</style>

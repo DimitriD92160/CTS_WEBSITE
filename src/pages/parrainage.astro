@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaEtude from '../components/CtaEtude.astro';
+import { SITE } from '../data/site.js';
+---
+
+<Base
+  titre="Parrainage : recommandez un proche et soyez récompensé | Crédit Taux Service"
+  description="Parrainez un proche à la recherche d'un crédit immobilier : il bénéficie de notre expertise, vous recevez jusqu'à 175 € de rétrocession sur les frais de dossier."
+>
+  <div class="container">
+    <nav class="fil-ariane" aria-label="Fil d'Ariane">
+      <a href="/">Accueil</a> › <span aria-current="page">Parrainage</span>
+    </nav>
+  </div>
+
+  <section class="section">
+    <div class="container grille grille--2">
+      <div>
+        <span class="eyebrow">Parrainage</span>
+        <h1>{SITE.nom}, un parrainage qui a du sens</h1>
+        <p class="accroche">
+          Un de vos proches recherche un crédit immobilier aux conditions avantageuses ? Parrainez-le :
+          il bénéficie de toute notre expertise, et nous vous remercions concrètement.
+        </p>
+        <p>
+          Nous mettons au profit de votre « filleul » l'ensemble de nos compétences pour décrocher son prêt
+          dans les meilleures conditions. Pour vous remercier, {SITE.nom} vous rétrocède
+          <b> 0,25 % du montant du prêt mis en place</b> (hors prêts aidés et prêts relais),
+          <b> plafonné à 175 €</b>.
+        </p>
+      </div>
+      <div class="carte">
+        <h2 style="font-size: 1.2rem;">Comment parrainer ?</h2>
+        <ol class="etapes">
+          <li>Contactez votre conseiller {SITE.nom} ou l'<a href="/nos-agences/">agence la plus proche</a> avec vos coordonnées et celles de votre filleul.</li>
+          <li>Nous accompagnons votre filleul dans son projet de financement, comme n'importe quel client — étude gratuite comprise.</li>
+          <li>Une fois son prêt mis en place, vous recevez votre rétrocession.</li>
+        </ol>
+        <a class="btn btn--orange" href="/contactez-nous/">Parrainer un proche</a>
+      </div>
+    </div>
+  </section>
+
+  <CtaEtude />
+</Base>
+
+<style>
+  .etapes { padding-left: 20px; }
+  .etapes li { margin: 10px 0; }
+</style>

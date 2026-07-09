@@ -1,0 +1,73 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site.js';
+import '../styles/global.css';
+
+interface Props {
+  titre: string;
+  description: string;
+  /** JSON-LD supplémentaire propre à la page (objet ou tableau d'objets) */
+  jsonLd?: object | object[];
+}
+
+const { titre, description, jsonLd } = Astro.props;
+const urlCanonique = new URL(Astro.url.pathname, SITE.url).href;
+
+const organisation = {
+  '@context': 'https://schema.org',
+  '@type': 'FinancialService',
+  name: SITE.nom,
+  url: SITE.url,
+  logo: `${SITE.url}/images/logo2018.png`,
+  telephone: `+33 ${SITE.telephone.slice(1).replace(/ /g, ' ')}`,
+  email: SITE.email,
+  sameAs: [SITE.facebook],
+  description:
+    'Courtier en prêt immobilier, assurance de prêt et rachat de crédits à Angers, Cholet, La Rochelle, Laval et Saumur.',
+};
+
+const blocsJsonLd = [organisation, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])];
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={urlCanonique} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.nom} />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={urlCanonique} />
+    <meta property="og:image" content={`${SITE.url}/images/og-image.png`} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {blocsJsonLd.map((bloc) => (
+      <script type="application/ld+json" set:html={JSON.stringify(bloc)} />
+    ))}
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <Header />
+    <main id="contenu">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .evitement {
+    position: absolute; left: -9999px; top: 0; z-index: 100;
+    background: var(--bleu-fonce); color: #fff; padding: 10px 18px; border-radius: 0 0 8px 0;
+  }
+  .evitement:focus { left: 0; }
+</style>

@@ -1,0 +1,90 @@
+---
+import { TAUX } from '../data/site.js';
+---
+
+<section class="section" id="simulateur" aria-labelledby="simulateur-titre">
+  <div class="container">
+    <span class="eyebrow">Simulateur</span>
+    <h2 id="simulateur-titre">Estimez vos mensualités en 10 secondes</h2>
+    <div class="sim carte">
+      <form class="sim__form" aria-describedby="sim-note">
+        <div class="sim__champ">
+          <label for="sim-montant">Montant emprunté</label>
+          <div class="sim__ligne">
+            <input type="range" id="sim-montant" min="20000" max="800000" step="5000" value="220000" />
+            <output for="sim-montant" id="sim-montant-val">220 000 €</output>
+          </div>
+        </div>
+        <div class="sim__champ">
+          <label for="sim-duree">Durée</label>
+          <div class="sim__ligne">
+            <input type="range" id="sim-duree" min="5" max="27" step="1" value="20" />
+            <output for="sim-duree" id="sim-duree-val">20 ans</output>
+          </div>
+        </div>
+        <div class="sim__champ">
+          <label for="sim-taux">Taux annuel (hors assurance)</label>
+          <div class="sim__ligne">
+            <input type="range" id="sim-taux" min="0.5" max="6" step="0.05" value={String(TAUX.tauxDefautSimulateur)} />
+            <output for="sim-taux" id="sim-taux-val">{TAUX.tauxDefautSimulateur.toLocaleString('fr-FR')} %</output>
+          </div>
+        </div>
+      </form>
+
+      <div class="sim__resultat" role="status" aria-live="polite">
+        <p class="sim__label">Mensualité estimée</p>
+        <p class="sim__valeur"><span id="sim-mensualite">—</span> <small>/ mois</small></p>
+        <p class="sim__cout">Coût total des intérêts : <b id="sim-cout">—</b></p>
+        <a class="btn btn--orange" href="/nos-offres/demande-d-une-etude-en-ligne/">Obtenir mieux : étude gratuite</a>
+      </div>
+    </div>
+    <p id="sim-note" class="note-legale">
+      Simulation indicative hors assurance emprunteur et frais annexes, ne constituant pas une offre de crédit.
+      Un crédit vous engage et doit être remboursé — vérifiez vos capacités de remboursement avant de vous engager.
+    </p>
+  </div>
+</section>
+
+<style>
+  .sim { display: grid; grid-template-columns: 1.4fr 1fr; gap: 34px; margin-top: 18px; }
+  .sim__champ { margin-bottom: 18px; }
+  .sim__ligne { display: flex; align-items: center; gap: 16px; }
+  .sim__ligne input[type='range'] { flex: 1; accent-color: var(--orange); }
+  .sim__ligne output { min-width: 108px; text-align: right; font-weight: 700; color: var(--encre); font-variant-numeric: tabular-nums; }
+  .sim__resultat { border-left: 1px solid var(--ligne); padding-left: 34px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+  .sim__label { margin: 0; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--texte-doux); }
+  .sim__valeur { margin: 0; font-size: 2.4rem; font-weight: 800; color: var(--bleu); font-variant-numeric: tabular-nums; }
+  .sim__valeur small { font-size: 1rem; color: var(--texte-doux); font-weight: 600; }
+  .sim__cout { margin: 0 0 14px; font-size: 0.95rem; }
+  @media (max-width: 760px) {
+    .sim { grid-template-columns: 1fr; }
+    .sim__resultat { border-left: none; border-top: 1px solid var(--ligne); padding: 22px 0 0; }
+  }
+</style>
+
+<script>
+  const euros = (n: number) =>
+    n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+
+  const montant = document.getElementById('sim-montant') as HTMLInputElement;
+  const duree = document.getElementById('sim-duree') as HTMLInputElement;
+  const taux = document.getElementById('sim-taux') as HTMLInputElement;
+
+  function calculer() {
+    const capital = Number(montant.value);
+    const mois = Number(duree.value) * 12;
+    const tauxMensuel = Number(taux.value) / 100 / 12;
+    const mensualite =
+      tauxMensuel === 0 ? capital / mois : (capital * tauxMensuel) / (1 - Math.pow(1 + tauxMensuel, -mois));
+
+    document.getElementById('sim-montant-val')!.textContent = euros(capital);
+    document.getElementById('sim-duree-val')!.textContent = `${duree.value} ans`;
+    document.getElementById('sim-taux-val')!.textContent =
+      `${Number(taux.value).toLocaleString('fr-FR')} %`;
+    document.getElementById('sim-mensualite')!.textContent = euros(mensualite);
+    document.getElementById('sim-cout')!.textContent = euros(mensualite * mois - capital);
+  }
+
+  [montant, duree, taux].forEach((el) => el.addEventListener('input', calculer));
+  calculer();
+</script>

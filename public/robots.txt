@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://www.credit-taux-service.fr/sitemap-index.xml

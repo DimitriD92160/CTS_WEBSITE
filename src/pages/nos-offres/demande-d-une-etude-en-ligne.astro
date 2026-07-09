@@ -1,0 +1,134 @@
+---
+import Base from '../../layouts/Base.astro';
+import { AGENCES } from '../../data/site.js';
+
+// ⚠️ Brancher le formulaire : renseigner l'URL d'un endpoint (webhook n8n,
+// Formspree, etc.). Tant qu'il est vide, l'envoi bascule sur un e-mail
+// pré-rempli vers l'agence choisie.
+const FORM_ENDPOINT = '';
+---
+
+<Base
+  titre="Demande d'étude de financement gratuite sous 48 h | Crédit Taux Service"
+  description="Déposez votre projet en 2 minutes : un courtier de l'agence la plus proche vous rappelle sous 48 h avec une étude gratuite et sans engagement."
+>
+  <div class="container">
+    <nav class="fil-ariane" aria-label="Fil d'Ariane">
+      <a href="/">Accueil</a> › <span>Nos offres</span> › <span aria-current="page">Demande d'étude en ligne</span>
+    </nav>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Gratuit et sans engagement</span>
+      <h1>Votre étude de financement en ligne</h1>
+      <p class="accroche">
+        Décrivez votre projet en deux minutes : un courtier de l'agence de votre choix vous recontacte
+        sous 48 h avec une première analyse.
+      </p>
+
+      <form id="form-etude" class="carte form-etude" method="post" action={FORM_ENDPOINT || undefined} data-endpoint={FORM_ENDPOINT}>
+        <fieldset>
+          <legend>Votre projet</legend>
+          <label for="projet">Type de projet</label>
+          <select id="projet" name="projet" required>
+            <option value="">— Choisir —</option>
+            <option>Achat résidence principale</option>
+            <option>Achat résidence secondaire</option>
+            <option>Investissement locatif</option>
+            <option>Construction</option>
+            <option>Renégociation de prêt</option>
+            <option>Assurance de prêt</option>
+            <option>Rachat de crédits</option>
+          </select>
+
+          <div class="deux-colonnes">
+            <div>
+              <label for="montant">Montant envisagé (€)</label>
+              <input type="number" id="montant" name="montant" min="10000" step="1000" placeholder="220 000" />
+            </div>
+            <div>
+              <label for="apport">Apport (€)</label>
+              <input type="number" id="apport" name="apport" min="0" step="1000" placeholder="20 000" />
+            </div>
+          </div>
+
+          <label for="message">Votre projet en quelques mots</label>
+          <textarea id="message" name="message" rows="4" placeholder="Compromis signé, recherche en cours, prêt à renégocier…"></textarea>
+        </fieldset>
+
+        <fieldset>
+          <legend>Vos coordonnées</legend>
+          <div class="deux-colonnes">
+            <div>
+              <label for="nom">Nom *</label>
+              <input type="text" id="nom" name="nom" required autocomplete="family-name" />
+            </div>
+            <div>
+              <label for="prenom">Prénom *</label>
+              <input type="text" id="prenom" name="prenom" required autocomplete="given-name" />
+            </div>
+          </div>
+          <div class="deux-colonnes">
+            <div>
+              <label for="email">E-mail *</label>
+              <input type="email" id="email" name="email" required autocomplete="email" />
+            </div>
+            <div>
+              <label for="telephone">Téléphone *</label>
+              <input type="tel" id="telephone" name="telephone" required autocomplete="tel" />
+            </div>
+          </div>
+          <label for="agence">Agence la plus proche *</label>
+          <select id="agence" name="agence" required>
+            {AGENCES.map((a) => (
+              <option value={a.email}>{a.ville}</option>
+            ))}
+          </select>
+        </fieldset>
+
+        <p class="note-legale">
+          Les données de ce formulaire servent uniquement à traiter votre demande d'étude et à vous
+          recontacter ; elles ne sont jamais transmises à des tiers. Voir notre
+          <a href="/politique-de-confidentialite/">politique de confidentialité</a>.
+        </p>
+        <button type="submit" class="btn btn--orange">Envoyer ma demande</button>
+        <p id="form-confirmation" role="status" hidden>
+          Merci ! Votre demande est prête à partir : votre messagerie s'est ouverte avec le récapitulatif —
+          il ne reste qu'à cliquer sur « Envoyer ».
+        </p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .form-etude { max-width: 760px; margin-top: 24px; }
+  fieldset { border: none; padding: 0; margin: 0 0 22px; }
+  legend { font-weight: 800; color: var(--bleu); font-size: 1.1rem; padding: 0; margin-bottom: 6px; }
+  .deux-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .deux-colonnes { grid-template-columns: 1fr; } }
+  #form-confirmation { margin-top: 14px; font-weight: 600; color: var(--vert); }
+</style>
+
+<script>
+  const form = document.getElementById('form-etude') as HTMLFormElement;
+  form?.addEventListener('submit', (e) => {
+    if (form.dataset.endpoint) return; // un vrai backend est branché : envoi normal
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const d = new FormData(form);
+    const corps = [
+      `Type de projet : ${d.get('projet')}`,
+      `Montant : ${d.get('montant') || '—'} €  |  Apport : ${d.get('apport') || '—'} €`,
+      `Message : ${d.get('message') || '—'}`,
+      '',
+      `Nom : ${d.get('nom')} ${d.get('prenom')}`,
+      `E-mail : ${d.get('email')}  |  Téléphone : ${d.get('telephone')}`,
+    ].join('\n');
+    const url = `mailto:${d.get('agence')}?subject=${encodeURIComponent("Demande d'étude en ligne")}&body=${encodeURIComponent(corps)}`;
+    window.location.href = url;
+    const conf = document.getElementById('form-confirmation');
+    if (conf) conf.hidden = false;
+  });
+</script>

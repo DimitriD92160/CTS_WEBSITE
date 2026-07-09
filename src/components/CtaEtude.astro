@@ -1,0 +1,28 @@
+---
+import { SITE } from '../data/site.js';
+---
+
+<section class="section section--bleu">
+  <div class="container cta-bande">
+    <div>
+      <h2>Votre étude de financement gratuite, sous 48 h</h2>
+      <p>
+        Sans engagement et sans frais : un courtier de l'agence la plus proche analyse votre projet
+        et vous rappelle avec des solutions concrètes.
+      </p>
+    </div>
+    <div class="cta-bande__actions">
+      <a class="btn btn--orange" href="/nos-offres/demande-d-une-etude-en-ligne/">Démarrer mon étude</a>
+      <a class="btn btn--contour" href={`tel:+33${SITE.telephone.replace(/ /g, '').slice(1)}`}>
+        {SITE.telephone}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-bande { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 26px; }
+  .cta-bande h2 { margin-bottom: 0.3em; }
+  .cta-bande p { margin: 0; }
+  .cta-bande__actions { display: flex; flex-wrap: wrap; gap: 14px; }
+</style>

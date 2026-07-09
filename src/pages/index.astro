@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+import Simulateur from '../components/Simulateur.astro';
+import CtaEtude from '../components/CtaEtude.astro';
+import { SITE, AGENCES, PARTENAIRES, TAUX } from '../data/site.js';
+
+const offres = [
+  {
+    titre: 'Prêt / Crédit immobilier',
+    href: '/nos-offres/pret-credit-immobilier/',
+    image: '/images/negocierpret.jpg',
+    texte:
+      "Résidence principale, investissement locatif, construction ou renégociation : nous négocions le taux, l'assurance et les conditions auprès de toutes les banques.",
+  },
+  {
+    titre: 'Assurance de prêt',
+    href: '/nos-offres/assurance-de-pret/',
+    image: '/images/negocierassurance.jpg',
+    texte:
+      "À garanties équivalentes, une assurance déléguée peut diviser le coût par deux. Nous comparons pour vous les meilleurs contrats du marché.",
+  },
+  {
+    titre: 'Rachat de crédits',
+    href: '/nos-offres/rachat-de-credits/',
+    image: '/images/negocierrachat.jpg',
+    texte:
+      "Regroupez vos crédits en une seule mensualité adaptée à votre budget et retrouvez une capacité d'épargne.",
+  },
+];
+
+const dateBareme = new Date(TAUX.dateMaj).toLocaleDateString('fr-FR', {
+  day: 'numeric', month: 'long', year: 'numeric',
+});
+---
+
+<Base
+  titre="Courtier en prêt immobilier à Angers, Cholet, Laval, La Rochelle | Crédit Taux Service"
+  description="Crédit Taux Service négocie pour vous les meilleurs taux : prêt immobilier, assurance de prêt et rachat de crédits. 5 agences dans l'Ouest. Étude gratuite sous 48 h."
+>
+  <div class="hero">
+    <div class="container">
+      <span class="eyebrow">Courtier en prêts immobiliers depuis {SITE.anneesExperience} ans</span>
+      <h1>Nous négocions pour vous les meilleurs taux</h1>
+      <p class="accroche">
+        De la constitution du dossier à la signature chez le notaire, nos courtiers d'Angers, Cholet,
+        La Rochelle, Laval et Saumur vous font gagner du temps — et de l'argent.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn--orange" href="/nos-offres/demande-d-une-etude-en-ligne/">Étude gratuite sous 48 h</a>
+        <a class="btn btn--contour" href="#simulateur">Simuler mes mensualités</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="section section--carte" aria-label="Chiffres clés">
+    <div class="container chiffres">
+      <p class="chiffre"><b>{SITE.clientsAccompagnes}</b><span>clients accompagnés</span></p>
+      <p class="chiffre"><b>5</b><span>agences de proximité</span></p>
+      <p class="chiffre"><b>{SITE.anneesExperience} ans</b><span>d'expérience du courtage</span></p>
+      <p class="chiffre"><b>0 €</b><span>avant l'obtention de votre prêt</span></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Nos offres</span>
+      <h2>Trois leviers pour optimiser votre financement</h2>
+      <div class="grille grille--3">
+        {offres.map((o) => (
+          <article class="carte offre">
+            <img src={o.image} alt="" width="360" height="200" loading="lazy" />
+            <h3><a href={o.href}>{o.titre}</a></h3>
+            <p>{o.texte}</p>
+            <a class="offre__lien" href={o.href}>En savoir plus →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Simulateur />
+
+  <section class="section section--carte">
+    <div class="container">
+      <span class="eyebrow">Baromètre</span>
+      <h2>Taux constatés par nos courtiers</h2>
+      <div class="tbl-wrap" style="max-width: 560px;">
+        <table>
+          <caption class="sr-caption">Taux immobiliers constatés, hors assurance</caption>
+          <thead><tr><th scope="col">Durée</th><th scope="col">Taux constaté*</th></tr></thead>
+          <tbody>
+            {TAUX.bareme.map((l) => (
+              <tr><td>{l.duree}</td><td><b>{l.taux ? `${l.taux.toLocaleString('fr-FR')} %` : 'Nous consulter'}</b></td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="note-legale">
+        * Taux indicatifs hors assurance, constatés au {dateBareme} selon les profils et les banques partenaires.
+        Ils ne constituent pas une offre de crédit.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Proximité</span>
+      <h2>Cinq agences dans l'Ouest, un courtier près de chez vous</h2>
+      <div class="grille grille--3">
+        {AGENCES.map((a) => (
+          <article class="carte">
+            <h3><a href={`/courtier-immobilier-${a.slug}/`}>Courtier à {a.ville}</a></h3>
+            <p>{a.adresse}<br />{a.codePostal} {a.ville}</p>
+            <p><a href={`tel:+33${a.telephone.replace(/ /g, '').slice(1)}`}>{a.telephone}</a></p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--carte" aria-label="Nos partenaires bancaires et assureurs">
+    <div class="container">
+      <span class="eyebrow">Partenaires</span>
+      <h2>Nous consultons toutes les grandes banques</h2>
+      <ul class="partenaires">
+        {PARTENAIRES.map((p) => <li>{p}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <CtaEtude />
+</Base>
+
+<style>
+  .offre img { border-radius: 8px; margin-bottom: 14px; object-fit: cover; width: 100%; }
+  .offre__lien { font-weight: 700; text-decoration: none; }
+  .partenaires { display: flex; flex-wrap: wrap; gap: 10px 14px; list-style: none; padding: 0; margin: 10px 0 0; }
+  .partenaires li {
+    border: 1px solid var(--ligne); border-radius: 999px; padding: 7px 16px;
+    font-size: 0.9rem; font-weight: 600; color: var(--texte-doux); background: var(--fond);
+  }
+  .sr-caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>

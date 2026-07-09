@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import Simulateur from '../components/Simulateur.astro';
+import CtaEtude from '../components/CtaEtude.astro';
+import { SITE, AGENCES } from '../data/site.js';
+
+export function getStaticPaths() {
+  return AGENCES.map((agence) => ({ params: { slug: agence.slug }, props: { agence } }));
+}
+
+const { agence } = Astro.props;
+const autres = AGENCES.filter((a) => a.slug !== agence.slug);
+const telInternational = `+33${agence.telephone.replace(/ /g, '').slice(1)}`;
+const deVille = /^[aeiouéèh]/i.test(agence.ville) ? `d'${agence.ville}` : `de ${agence.ville}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FinancialService',
+  name: `${SITE.nom} — ${agence.ville}`,
+  url: new URL(Astro.url.pathname, SITE.url).href,
+  telephone: telInternational,
+  email: agence.email,
+  image: `${SITE.url}/images/logo2018.png`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: agence.adresse,
+    postalCode: agence.codePostal,
+    addressLocality: agence.ville,
+    addressCountry: 'FR',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: agence.geo.lat, longitude: agence.geo.lng },
+  areaServed: agence.zone,
+  priceRange: 'Étude gratuite — honoraires uniquement au succès',
+  parentOrganization: { '@type': 'Organization', name: SITE.nom, url: SITE.url },
+};
+---
+
+<Base
+  titre={`Courtier en prêt immobilier à ${agence.ville} | ${SITE.nom}`}
+  description={`Votre courtier à ${agence.ville} (${agence.departement}) : prêt immobilier, assurance de prêt, rachat de crédits. Étude gratuite sous 48 h — ${agence.telephone}.`}
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <nav class="fil-ariane" aria-label="Fil d'Ariane">
+      <a href="/">Accueil</a> › <a href="/nos-agences/">Nos agences</a> › <span aria-current="page">{agence.ville}</span>
+    </nav>
+  </div>
+
+  <section class="section">
+    <div class="container grille grille--2">
+      <div>
+        <span class="eyebrow">{agence.departement}</span>
+        <h1>Courtier en prêt immobilier à {agence.ville}</h1>
+        <p class="accroche">{agence.texte}</p>
+        <div class="hero-actions">
+          <a class="btn btn--orange" href="/nos-offres/demande-d-une-etude-en-ligne/">Étude gratuite sous 48 h</a>
+          <a class="btn btn--contour" href={`tel:${telInternational}`}>{agence.telephone}</a>
+        </div>
+      </div>
+      <aside class="carte coordonnees">
+        <h2 style="font-size: 1.15rem;">Votre agence {deVille}</h2>
+        <address>
+          {agence.adresse}<br />
+          {agence.codePostal} {agence.ville}
+        </address>
+        <p>
+          Tél. : <a href={`tel:${telInternational}`}>{agence.telephone}</a><br />
+          <a href={`mailto:${agence.email}`}>{agence.email}</a>
+        </p>
+        <p>
+          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${SITE.nom} ${agence.adresse} ${agence.codePostal} ${agence.ville}`)}`} rel="external noopener">
+            Itinéraire (Google Maps) →
+          </a>
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--carte">
+    <div class="container">
+      <h2>Ce que votre courtier {deVille} négocie pour vous</h2>
+      <div class="grille grille--3">
+        <article class="carte">
+          <h3><a href="/nos-offres/pret-credit-immobilier/">Prêt immobilier</a></h3>
+          <p>Achat, construction, investissement locatif ou renégociation : nous consultons toutes les banques présentes sur {agence.zone[0]} et sa région.</p>
+        </article>
+        <article class="carte">
+          <h3><a href="/nos-offres/assurance-de-pret/">Assurance de prêt</a></h3>
+          <p>À garanties équivalentes, un contrat délégué peut diviser le coût de votre assurance par deux — sur un prêt en cours aussi (loi Lemoine).</p>
+        </article>
+        <article class="carte">
+          <h3><a href="/nos-offres/rachat-de-credits/">Rachat de crédits</a></h3>
+          <p>Regroupez vos crédits en une seule mensualité adaptée à votre budget, en toute confidentialité.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <Simulateur />
+
+  <section class="section">
+    <div class="container">
+      <h2>Nos autres agences</h2>
+      <ul class="autres-agences">
+        {autres.map((a) => (
+          <li><a href={`/courtier-immobilier-${a.slug}/`}>Courtier à {a.ville}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaEtude />
+</Base>
+
+<style>
+  .coordonnees address { font-style: normal; font-weight: 600; color: var(--encre); }
+  .autres-agences { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; padding: 0; }
+  .autres-agences a {
+    display: inline-block; border: 1px solid var(--ligne); background: var(--carte);
+    border-radius: 999px; padding: 8px 18px; text-decoration: none; font-weight: 600;
+  }
+  .autres-agences a:hover { border-color: var(--bleu-clair); }
+</style>

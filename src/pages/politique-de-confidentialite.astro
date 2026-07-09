@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site.js';
+---
+
+<Base
+  titre="Politique de confidentialité et données personnelles | Crédit Taux Service"
+  description="Comment Crédit Taux Service traite vos données personnelles : finalités, bases légales, durées de conservation, vos droits RGPD et l'absence de cookies tiers."
+>
+  <section class="section">
+    <div class="container mentions">
+      <h1>Politique de confidentialité</h1>
+      <p>
+        {SITE.nom} attache une grande importance à la protection de vos données personnelles, encadrée par
+        le Règlement général sur la protection des données (RGPD) et la loi Informatique et Libertés.
+      </p>
+
+      <h2>Responsable de traitement</h2>
+      <p>{SITE.nom} — 7, esplanade de la Gare, 49100 Angers — <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+
+      <h2>Données collectées et finalités</h2>
+      <p>
+        Les données que vous renseignez dans nos formulaires (identité, coordonnées, éléments de votre projet
+        de financement) sont utilisées <b>uniquement</b> pour traiter votre demande d'étude, vous recontacter
+        et, le cas échéant, constituer votre dossier de financement. Base légale : mesures précontractuelles
+        prises à votre demande (art. 6.1.b RGPD).
+      </p>
+      <p>Vos données ne sont ni cédées, ni vendues, ni utilisées à des fins de prospection pour des tiers.</p>
+
+      <h2>Destinataires</h2>
+      <p>
+        Les conseillers de l'agence {SITE.nom} en charge de votre dossier et, avec votre accord dans le cadre
+        de la recherche de financement, les établissements bancaires et compagnies d'assurance sollicités.
+      </p>
+
+      <h2>Durées de conservation</h2>
+      <p>
+        Demandes sans suite : 3 ans après le dernier contact. Dossiers de financement : durée de la relation
+        contractuelle, augmentée des durées de conservation légales applicables aux intermédiaires en
+        opérations de banque.
+      </p>
+
+      <h2>Cookies</h2>
+      <p>
+        Ce site ne dépose <b>aucun cookie publicitaire ni traceur tiers</b>. Seuls des cookies techniques
+        strictement nécessaires au fonctionnement peuvent être utilisés ; ils sont exemptés de consentement.
+      </p>
+
+      <h2>Vos droits</h2>
+      <p>
+        Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de
+        portabilité sur vos données. Pour l'exercer, écrivez à
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a> ou par courrier à l'adresse du siège. Vous pouvez
+        également introduire une réclamation auprès de la CNIL
+        (<a href="https://www.cnil.fr" rel="external noopener">www.cnil.fr</a>).
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .mentions h2 { font-size: 1.15rem; margin-top: 32px; }
+</style>

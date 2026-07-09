@@ -1,0 +1,119 @@
+/* ===== Charte Crédit Taux Service — refonte 2026 ===== */
+:root {
+  --bleu: #00487e;
+  --bleu-fonce: #033158;
+  --bleu-clair: #009ee3;
+  --orange: #f39100;
+  --orange-fonce: #ce771b;
+  --encre: #1c2734;
+  --texte: #3d4a5a;
+  --texte-doux: #68758a;
+  --fond: #f6f8fa;
+  --carte: #ffffff;
+  --ligne: #dfe5ec;
+  --vert: #2e7d4f;
+  --radius: 10px;
+  --ombre: 0 1px 3px rgba(3, 49, 88, 0.08), 0 8px 24px rgba(3, 49, 88, 0.07);
+  --police: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+body {
+  margin: 0;
+  font-family: var(--police);
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--texte);
+  background: var(--fond);
+}
+
+img { max-width: 100%; height: auto; }
+a { color: var(--bleu); }
+a:hover { color: var(--bleu-clair); }
+:focus-visible { outline: 3px solid var(--bleu-clair); outline-offset: 2px; border-radius: 3px; }
+
+h1, h2, h3 { color: var(--encre); line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); font-weight: 800; letter-spacing: -0.015em; margin: 0 0 0.6em; }
+h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 750; letter-spacing: -0.01em; margin: 0 0 0.6em; }
+h3 { font-size: 1.15rem; font-weight: 700; margin: 0 0 0.4em; }
+p { margin: 0.6em 0; max-width: 70ch; }
+
+.container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.section { padding: 56px 0; }
+.section--bleu { background: linear-gradient(160deg, var(--bleu-fonce), var(--bleu)); color: #d8e6f3; }
+.section--bleu h2, .section--bleu h3 { color: #fff; }
+.section--carte { background: var(--carte); }
+
+.eyebrow {
+  display: block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--orange-fonce); margin-bottom: 8px;
+}
+.section--bleu .eyebrow { color: var(--orange); }
+
+/* Boutons */
+.btn {
+  display: inline-block; font-weight: 700; font-size: 1rem; text-decoration: none;
+  padding: 13px 26px; border-radius: 999px; border: 2px solid transparent;
+  cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn--orange { background: var(--orange); color: #fff !important; box-shadow: 0 4px 14px rgba(243, 145, 0, 0.35); }
+.btn--orange:hover { background: var(--orange-fonce); }
+.btn--contour { border-color: currentColor; color: var(--bleu); background: transparent; }
+.section--bleu .btn--contour, .hero .btn--contour { color: #fff; }
+
+/* Grilles */
+.grille { display: grid; gap: 22px; }
+.grille--3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.grille--2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+
+.carte {
+  background: var(--carte); border: 1px solid var(--ligne); border-radius: var(--radius);
+  padding: 26px 24px; box-shadow: var(--ombre);
+}
+.carte h3 a { text-decoration: none; color: inherit; }
+.carte h3 a:hover { color: var(--bleu); }
+
+/* Réassurance */
+.chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; text-align: center; }
+.chiffre b { display: block; font-size: 2.1rem; font-weight: 800; color: var(--orange); font-variant-numeric: tabular-nums; }
+.chiffre span { font-size: 0.95rem; }
+
+/* Tableaux */
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--ligne); border-radius: var(--radius); background: var(--carte); }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th { text-align: left; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--texte-doux); padding: 12px 16px; border-bottom: 2px solid var(--ligne); }
+td { padding: 12px 16px; border-bottom: 1px solid var(--ligne); }
+tr:last-child td { border-bottom: none; }
+
+/* Formulaires */
+label { display: block; font-weight: 600; color: var(--encre); margin: 14px 0 4px; font-size: 0.95rem; }
+input, select, textarea {
+  width: 100%; padding: 11px 14px; font: inherit; color: var(--encre);
+  border: 1.5px solid var(--ligne); border-radius: 8px; background: #fff;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--bleu-clair); outline: none; box-shadow: 0 0 0 3px rgba(0, 158, 227, 0.15); }
+
+/* Listes à puces maison */
+.liste-check { list-style: none; padding: 0; }
+.liste-check li { padding-left: 30px; position: relative; margin: 10px 0; }
+.liste-check li::before {
+  content: '✓'; position: absolute; left: 0; top: 0;
+  color: var(--vert); font-weight: 800;
+}
+
+.note-legale { font-size: 0.82rem; color: var(--texte-doux); }
+.fil-ariane { font-size: 0.85rem; color: var(--texte-doux); margin: 18px 0 0; }
+.fil-ariane a { color: var(--texte-doux); }
+
+/* Hero */
+.hero { background: linear-gradient(160deg, var(--bleu-fonce) 0%, var(--bleu) 55%, #0a5d99 100%); color: #d8e6f3; padding: 72px 0 64px; }
+.hero h1 { color: #fff; }
+.hero .accroche { font-size: 1.2rem; max-width: 56ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }

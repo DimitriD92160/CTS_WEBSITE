@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site.js';
+---
+
+<Base
+  titre="Mentions légales | Crédit Taux Service"
+  description="Mentions légales du site credit-taux-service.fr : éditeur, immatriculation ORIAS, hébergeur, propriété intellectuelle et réclamations."
+>
+  <section class="section">
+    <div class="container mentions">
+      <h1>Mentions légales</h1>
+
+      <h2>Éditeur du site</h2>
+      <p>
+        <b>{SITE.nom}</b><br />
+        Siège social : 7, esplanade de la Gare — 49100 Angers<br />
+        SARL unipersonnelle au capital de 10 000 €<br />
+        SIRET : {SITE.siret} — Code NAF : 6619B<br />
+        Contact : <a href={`mailto:${SITE.email}`}>{SITE.email}</a> — Tél. : {SITE.telephone}
+      </p>
+
+      <h2>Activité réglementée — intermédiaire en opérations de banque (IOBSP)</h2>
+      <p>
+        {SITE.nom} exerce en qualité de <b>courtier en opérations de banque et en services de paiement</b>,
+        immatriculé au registre unique des intermédiaires tenu par l'ORIAS sous le
+        n° <b>{SITE.orias}</b>, vérifiable sur <a href="https://www.orias.fr" rel="external noopener">www.orias.fr</a>.
+        Activité contrôlée par l'Autorité de contrôle prudentiel et de résolution (ACPR),
+        4 place de Budapest, 75436 Paris Cedex 09 — <a href="https://acpr.banque-france.fr" rel="external noopener">acpr.banque-france.fr</a>.
+      </p>
+      <p>
+        {SITE.nom} ne détient aucune participation, directe ou indirecte, supérieure à 10 % des droits de
+        vote ou du capital d'un établissement de crédit, et aucun établissement de crédit ne détient une
+        telle participation dans son capital.
+      </p>
+      <p>
+        <b>Aucun versement, de quelque nature que ce soit, ne peut être exigé d'un particulier avant
+        l'obtention d'un ou plusieurs prêts d'argent</b> (article L.322-2 du code de la consommation).
+        Un crédit vous engage et doit être remboursé : vérifiez vos capacités de remboursement avant de
+        vous engager.
+      </p>
+
+      <h2>Réclamations et médiation</h2>
+      <p>
+        Pour toute réclamation, adressez-vous d'abord à votre agence ou à
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. À défaut de réponse satisfaisante sous deux mois,
+        vous pouvez saisir gratuitement le médiateur de la consommation compétent dont les coordonnées
+        figurent sur nos documents contractuels.
+      </p>
+
+      <h2>Hébergement</h2>
+      <p>OVH — 2 rue Kellermann, 59100 Roubaix — <a href="https://www.ovhcloud.com" rel="external noopener">ovhcloud.com</a></p>
+
+      <h2>Propriété intellectuelle</h2>
+      <p>
+        L'ensemble de ce site relève de la législation française et internationale sur le droit d'auteur et
+        la propriété intellectuelle. Tous les droits de reproduction sont réservés, y compris pour les
+        documents téléchargeables et les représentations iconographiques et photographiques. La reproduction
+        de tout ou partie de ce site, sur quelque support que ce soit, est interdite sauf autorisation expresse.
+      </p>
+
+      <h2>Données personnelles</h2>
+      <p>
+        Le traitement de vos données personnelles est décrit dans notre
+        <a href="/politique-de-confidentialite/">politique de confidentialité</a>.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .mentions h2 { font-size: 1.15rem; margin-top: 32px; }
+</style>

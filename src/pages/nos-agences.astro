@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaEtude from '../components/CtaEtude.astro';
+import { AGENCES, AGENCE_PORTO } from '../data/site.js';
+---
+
+<Base
+  titre="Nos agences de courtage : Angers, Cholet, La Rochelle, Laval, Saumur | Crédit Taux Service"
+  description="Où nous contacter ? Adresses, téléphones et horaires de nos 5 agences de courtage en prêt immobilier dans l'Ouest, et de notre bureau de Porto."
+>
+  <div class="container">
+    <nav class="fil-ariane" aria-label="Fil d'Ariane">
+      <a href="/">Accueil</a> › <span aria-current="page">Nos agences</span>
+    </nav>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Proximité</span>
+      <h1>Où nous contacter ? Nos agences dans l'Ouest</h1>
+      <p class="accroche">
+        Un courtier proche de chez vous, qui connaît le marché immobilier local et les banques de sa région :
+        c'est notre façon de travailler depuis 2010.
+      </p>
+      <div class="grille grille--3" style="margin-top: 26px;">
+        {AGENCES.map((a) => (
+          <article class="carte">
+            <h2 style="font-size: 1.2rem;"><a href={`/courtier-immobilier-${a.slug}/`}>{a.ville}</a></h2>
+            <p>{a.adresse}<br />{a.codePostal} {a.ville}</p>
+            <p>
+              Tél. : <a href={`tel:+33${a.telephone.replace(/ /g, '').slice(1)}`}>{a.telephone}</a><br />
+              <a href={`mailto:${a.email}`}>{a.email}</a>
+            </p>
+            <a href={`/courtier-immobilier-${a.slug}/`}>Votre courtier à {a.ville} →</a>
+          </article>
+        ))}
+        <article class="carte">
+          <h2 style="font-size: 1.2rem;">{AGENCE_PORTO.ville}</h2>
+          <p>{AGENCE_PORTO.adresse}<br />{AGENCE_PORTO.codePostal} Porto</p>
+          <p>Tél. : {AGENCE_PORTO.telephone}</p>
+          <a href={AGENCE_PORTO.site} rel="external noopener" hreflang="pt-PT">credito-taxa-servico.pt →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <CtaEtude />
+</Base>

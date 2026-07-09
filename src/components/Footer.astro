@@ -1,0 +1,74 @@
+---
+import { SITE, AGENCES, AGENCE_PORTO } from '../data/site.js';
+const annee = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grille">
+      <div>
+        <h2 class="footer__titre">Nos agences</h2>
+        <ul class="footer__liste">
+          {AGENCES.map((a) => (
+            <li>
+              <a href={`/courtier-immobilier-${a.slug}/`}>{a.ville}</a>
+              <span> — {a.telephone}</span>
+            </li>
+          ))}
+          <li>
+            <a href={AGENCE_PORTO.site} rel="external noopener" hreflang="pt-PT">{AGENCE_PORTO.ville}</a>
+            <span> — {AGENCE_PORTO.telephone}</span>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__titre">Nos offres</h2>
+        <ul class="footer__liste">
+          <li><a href="/nos-offres/pret-credit-immobilier/">Prêt / Crédit immobilier</a></li>
+          <li><a href="/nos-offres/assurance-de-pret/">Assurance de prêt</a></li>
+          <li><a href="/nos-offres/rachat-de-credits/">Rachat de crédits</a></li>
+          <li><a href="/nos-offres/demande-d-une-etude-en-ligne/">Demande d'étude gratuite</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__titre">{SITE.nom}</h2>
+        <ul class="footer__liste">
+          <li><a href="/presentation/qui-sommes-nous/">Qui sommes-nous ?</a></li>
+          <li><a href="/presentation/qu-est-ce-qu-un-courtier/">Qu'est-ce qu'un courtier ?</a></li>
+          <li><a href="/parrainage/">Parrainage</a></li>
+          <li><a href="/recrutement/">Recrutement</a></li>
+          <li><a href={SITE.facebook} rel="external noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__legal">
+      <p>
+        {SITE.nom} — Courtier en opérations de banque et services de paiement (IOBSP), immatriculé à l'ORIAS
+        sous le n° {SITE.orias} (<a href="https://www.orias.fr" rel="external noopener">www.orias.fr</a>) — SIRET {SITE.siret}.
+      </p>
+      <p>
+        Aucun versement, de quelque nature que ce soit, ne peut être exigé d'un particulier avant l'obtention
+        d'un ou plusieurs prêts d'argent (art. L.322-2 du code de la consommation).
+        <strong> Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</strong>
+      </p>
+      <p>
+        © {annee} {SITE.nom} —
+        <a href="/mentions-legales/">Mentions légales</a> ·
+        <a href="/politique-de-confidentialite/">Données personnelles</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--bleu-fonce); color: #b9cadb; margin-top: 64px; padding: 48px 0 28px; font-size: 0.93rem; }
+  .footer a { color: #e4edf5; text-decoration: none; }
+  .footer a:hover { color: var(--orange); }
+  .footer__grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }
+  .footer__titre { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--orange); margin: 0 0 12px; }
+  .footer__liste { list-style: none; margin: 0; padding: 0; }
+  .footer__liste li { margin: 7px 0; }
+  .footer__legal { border-top: 1px solid rgba(255, 255, 255, 0.14); margin-top: 34px; padding-top: 20px; font-size: 0.8rem; line-height: 1.6; color: #8ba2b8; }
+  .footer__legal a { text-decoration: underline; }
+</style>

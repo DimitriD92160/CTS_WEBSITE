@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaEtude from '../../components/CtaEtude.astro';
+---
+
+<Base
+  titre="Rachat et regroupement de crédits à Angers et dans l'Ouest | Crédit Taux Service"
+  description="Regroupez vos crédits en une seule mensualité adaptée à votre budget. Étude gratuite et confidentielle par nos courtiers — locataires et propriétaires."
+>
+  <div class="container">
+    <nav class="fil-ariane" aria-label="Fil d'Ariane">
+      <a href="/">Accueil</a> › <span>Nos offres</span> › <span aria-current="page">Rachat de crédits</span>
+    </nav>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Nos offres</span>
+      <h1>Rachat de crédits : une seule mensualité, adaptée à votre budget</h1>
+      <p class="accroche">
+        Trop de crédits qui se cumulent, un taux d'endettement devenu difficile à tenir ? Le regroupement
+        de crédits permet de retrouver un budget équilibré et une capacité d'épargne.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--carte">
+    <div class="container grille grille--2">
+      <div>
+        <h2>Comment nous vous aidons</h2>
+        <ul class="liste-check">
+          <li><b>Regroupement de tous vos prêts</b> (immobilier, personnels, consommation) en un seul crédit et une seule mensualité</li>
+          <li><b>Durée ajustée</b> à vos possibilités et à vos encours, pour une mensualité soutenable</li>
+          <li><b>Accompagnement complet</b>, de l'étude confidentielle de votre situation à la mise en place du financement</li>
+        </ul>
+        <p>
+          Locataire ou propriétaire, chaque situation a sa solution : le regroupement peut inclure une
+          trésorerie complémentaire pour un projet, ou s'adosser à votre bien pour de meilleures conditions.
+        </p>
+      </div>
+      <div class="carte exemple">
+        <h2>Un exemple concret</h2>
+        <p>
+          M. et Mme D., mariés, deux enfants, 2 950 € de revenus mensuels. Entre leur prêt immobilier,
+          un prêt travaux de 30 000 € et un crédit auto, ils remboursaient <b>1 465 € par mois</b>,
+          soit 49 % d'endettement.
+        </p>
+        <p>
+          Nous leur avons obtenu un financement global soldant les trois crédits : nouvelle mensualité de
+          <b> 970 € par mois</b>, soit 33 % d'endettement — près de <b>500 € de budget retrouvés chaque mois</b>.
+        </p>
+        <p class="note-legale">
+          Exemple réel anonymisé, donné à titre d'illustration. Le regroupement de crédits peut entraîner
+          un allongement de la durée de remboursement et une majoration du coût total du crédit.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Réduire vos mensualités ?</h2>
+      <p>
+        L'étude est gratuite, confidentielle et sans engagement. Contactez l'agence la plus proche ou
+        déposez directement votre demande en ligne.
+      </p>
+      <p>
+        <a class="btn btn--orange" href="/nos-offres/demande-d-une-etude-en-ligne/">Commencer mon étude</a>
+      </p>
+      <p class="note-legale">
+        Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous
+        engager. La diminution du montant des mensualités peut entraîner l'allongement de la durée de
+        remboursement et majorer le coût total du crédit.
+      </p>
+    </div>
+  </section>
+
+  <CtaEtude />
+</Base>
+
+<style>
+  .exemple { border-left: 4px solid var(--orange); }
+</style>

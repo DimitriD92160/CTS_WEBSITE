@@ -1,0 +1,110 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaEtude from '../../components/CtaEtude.astro';
+
+const faq = [
+  {
+    q: 'Combien coûte un courtier en prêt immobilier ?',
+    r: "L'étude de votre dossier est gratuite et sans engagement. Nos honoraires ne sont dus qu'en cas de succès, c'est-à-dire une fois votre prêt obtenu et les fonds débloqués — la loi interdit tout versement avant (art. L.322-2 du code de la consommation). L'économie négociée sur le taux et l'assurance dépasse très généralement le coût du courtage.",
+  },
+  {
+    q: 'Un courtier obtient-il vraiment un meilleur taux que ma banque ?',
+    r: "Nous mettons les banques en concurrence avec un dossier complet et argumenté, et nous connaissons leurs critères et leurs marges de négociation. Au-delà du taux, nous négocions aussi l'assurance emprunteur, les frais de dossier et l'exonération des pénalités de remboursement anticipé.",
+  },
+  {
+    q: 'Combien de temps faut-il pour obtenir un prêt immobilier ?',
+    r: "Avec un dossier complet, nous établissons une proposition dans les meilleurs délais, puis comptez généralement 3 à 6 semaines entre le dépôt en banque et l'édition de l'offre de prêt, selon les établissements.",
+  },
+  {
+    q: 'Puis-je faire appel à vous pour renégocier un prêt en cours ?',
+    r: "Oui. Si les taux ont baissé depuis la signature de votre prêt, ou si votre situation a évolué, nous étudions la renégociation auprès de votre banque ou le rachat par un établissement concurrent, pénalités comprises dans le calcul.",
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.r },
+  })),
+};
+---
+
+<Base
+  titre="Prêt immobilier au meilleur taux — courtier à Angers et dans l'Ouest | Crédit Taux Service"
+  description="Achat, construction, investissement locatif ou renégociation : nos courtiers négocient votre prêt immobilier auprès de toutes les banques. Étude gratuite sous 48 h."
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <nav class="fil-ariane" aria-label="Fil d'Ariane">
+      <a href="/">Accueil</a> › <span>Nos offres</span> › <span aria-current="page">Prêt / Crédit immobilier</span>
+    </nav>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Nos offres</span>
+      <h1>Prêt immobilier : nous négocions votre crédit au meilleur taux</h1>
+      <p class="accroche">
+        Envie d'acheter en profitant de conditions de financement avantageuses ? Résidence principale ou
+        secondaire, construction, investissement locatif, renégociation : nos courtiers mettent toutes les
+        banques en concurrence pour votre projet.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--carte">
+    <div class="container grille grille--2">
+      <div>
+        <h2>Ce que nous faisons pour vous</h2>
+        <ul class="liste-check">
+          <li><b>Étude de faisabilité gratuite et sans engagement</b> : nous analysons votre projet, votre capacité d'emprunt et le meilleur montage possible (apport, durée, prêts aidés, PTZ…).</li>
+          <li><b>Négociation auprès de toutes les banques</b> : taux, assurance emprunteur, frais de dossier, exonération des pénalités de remboursement anticipé, modularité des échéances.</li>
+          <li><b>Accompagnement de bout en bout</b> : de la constitution du dossier à la signature chez le notaire, un interlocuteur unique suit votre financement.</li>
+          <li><b>Réactivité</b> : avec un dossier complet, une proposition vous est établie dans les meilleurs délais.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Pourquoi passer par un courtier ?</h2>
+        <p>
+          La réussite d'un dossier passe par sa présentation : les banques prêtent plus volontiers, et à de
+          meilleures conditions, à un dossier complet, argumenté et présenté par un professionnel qu'elles
+          connaissent. C'est exactement notre métier depuis plus de quinze ans dans l'Ouest.
+        </p>
+        <p>
+          Nous vous conseillons aussi sur l'environnement du prêt : assurance, garanties (caution ou
+          hypothèque), prêts réglementés, et les arbitrages durée / mensualité / coût total qui font parfois
+          économiser plus que le taux lui-même.
+        </p>
+        <p>
+          <a class="btn btn--orange" href="/nos-offres/demande-d-une-etude-en-ligne/">Demander mon étude gratuite</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Questions fréquentes</h2>
+      {faq.map((f) => (
+        <details class="faq">
+          <summary>{f.q}</summary>
+          <p>{f.r}</p>
+        </details>
+      ))}
+      <p class="note-legale">
+        Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.
+      </p>
+    </div>
+  </section>
+
+  <CtaEtude />
+</Base>
+
+<style>
+  .faq { background: var(--carte); border: 1px solid var(--ligne); border-radius: 10px; padding: 4px 20px; margin: 10px 0; max-width: 800px; }
+  .faq summary { font-weight: 700; color: var(--encre); cursor: pointer; padding: 12px 0; }
+  .faq p { padding-bottom: 12px; }
+</style>

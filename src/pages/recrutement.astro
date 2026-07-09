@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, AGENCES } from '../data/site.js';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'JobPosting',
+  title: 'Commercial indépendant en courtage de prêt immobilier (H/F)',
+  description:
+    "Développement commercial et accompagnement des particuliers dans leur recherche de financement : animation d'un réseau de prescripteurs, montage et suivi des dossiers de prêt jusqu'au déblocage des fonds.",
+  hiringOrganization: { '@type': 'Organization', name: SITE.nom, sameAs: SITE.url },
+  employmentType: 'CONTRACTOR',
+  industry: 'Courtage en prêt immobilier',
+  jobLocation: AGENCES.map((a) => ({
+    '@type': 'Place',
+    address: { '@type': 'PostalAddress', addressLocality: a.ville, postalCode: a.codePostal, addressCountry: 'FR' },
+  })),
+};
+---
+
+<Base
+  titre="Recrutement : devenez courtier avec Crédit Taux Service | Angers, Cholet, Laval…"
+  description="Nous recherchons des commerciaux indépendants (H/F) pour nos agences des Pays de la Loire et de Charente-Maritime. Rejoignez une équipe stable et dynamique."
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <nav class="fil-ariane" aria-label="Fil d'Ariane">
+      <a href="/">Accueil</a> › <span aria-current="page">Recrutement</span>
+    </nav>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Recrutement</span>
+      <h1>Nous recherchons des commerciaux indépendants (H/F)</h1>
+      <p class="accroche">
+        {SITE.nom} est en pleine croissance. Vous souhaitez rejoindre une équipe stable et dynamique ?
+        Intégrez l'une de nos agences.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--carte">
+    <div class="container grille grille--3">
+      <article class="carte">
+        <h2 style="font-size: 1.15rem;">L'entreprise</h2>
+        <p>
+          Présent dans les Pays de la Loire et en Charente-Maritime, {SITE.nom} est une société de courtage
+          en prêt immobilier (IOBSP). Dans le cadre de son développement, nous recherchons des hommes et des
+          femmes qui partagent nos valeurs.
+        </p>
+      </article>
+      <article class="carte">
+        <h2 style="font-size: 1.15rem;">Votre mission</h2>
+        <ul class="liste-check">
+          <li>Développer et animer un réseau de partenaires prescripteurs</li>
+          <li>Proposer des offres et financements adaptés au projet des clients</li>
+          <li>Accompagner les dossiers de prêt jusqu'au déblocage des fonds</li>
+          <li>Promouvoir le respect des normes de qualité</li>
+        </ul>
+      </article>
+      <article class="carte">
+        <h2 style="font-size: 1.15rem;">Votre profil</h2>
+        <ul class="liste-check">
+          <li>Sens du service, goût de la relation client</li>
+          <li>Capacité à proposer et à convaincre</li>
+          <li>Niveau bac +2 minimum</li>
+          <li>Autonomie et exigence</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Candidater</h2>
+      <p>
+        Envoyez votre CV et quelques lignes de motivation à
+        <a href={`mailto:${SITE.email}?subject=${encodeURIComponent('Candidature — commercial indépendant')}`}>{SITE.email}</a>,
+        en précisant l'agence souhaitée ({AGENCES.map((a) => a.ville).join(', ')}).
+      </p>
+    </div>
+  </section>
+</Base>

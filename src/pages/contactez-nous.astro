@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { AGENCES, AGENCE_PORTO } from '../data/site.js';
+---
+
+<Base
+  titre="Contactez votre courtier : Angers, Cholet, La Rochelle, Laval, Saumur | Crédit Taux Service"
+  description="Contactez l'agence Crédit Taux Service la plus proche par téléphone ou e-mail, ou déposez directement votre demande d'étude de financement en ligne."
+>
+  <div class="container">
+    <nav class="fil-ariane" aria-label="Fil d'Ariane">
+      <a href="/">Accueil</a> › <span aria-current="page">Contact</span>
+    </nav>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Contact</span>
+      <h1>Contactez l'agence la plus proche de chez vous</h1>
+      <p class="accroche">
+        Par téléphone, par e-mail, ou directement via notre
+        <a href="/nos-offres/demande-d-une-etude-en-ligne/">demande d'étude en ligne</a> — gratuite et sans engagement.
+      </p>
+
+      <div class="grille grille--3" style="margin-top: 26px;">
+        {AGENCES.map((a) => (
+          <article class="carte">
+            <h2 style="font-size: 1.2rem;">{a.ville}</h2>
+            <p>{a.adresse}<br />{a.codePostal} {a.ville}</p>
+            <p>
+              <a href={`tel:+33${a.telephone.replace(/ /g, '').slice(1)}`}>{a.telephone}</a><br />
+              <a href={`mailto:${a.email}`}>{a.email}</a>
+            </p>
+          </article>
+        ))}
+        <article class="carte">
+          <h2 style="font-size: 1.2rem;">{AGENCE_PORTO.ville}</h2>
+          <p>{AGENCE_PORTO.adresse}<br />{AGENCE_PORTO.codePostal} Porto</p>
+          <p>{AGENCE_PORTO.telephone}</p>
+        </article>
+      </div>
+
+      <p style="margin-top: 30px;">
+        <a class="btn btn--orange" href="/nos-offres/demande-d-une-etude-en-ligne/">Déposer ma demande d'étude</a>
+      </p>
+    </div>
+  </section>
+</Base>

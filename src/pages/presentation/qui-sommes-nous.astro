@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaEtude from '../../components/CtaEtude.astro';
+import { SITE, AGENCES } from '../../data/site.js';
+---
+
+<Base
+  titre="Qui sommes-nous ? Courtier indépendant depuis 2010 dans l'Ouest | Crédit Taux Service"
+  description={`Plus de ${SITE.clientsAccompagnes} clients accompagnés : découvrez Crédit Taux Service, courtier en prêt immobilier à Angers, Cholet, La Rochelle, Laval et Saumur.`}
+>
+  <div class="container">
+    <nav class="fil-ariane" aria-label="Fil d'Ariane">
+      <a href="/">Accueil</a> › <span>Présentation</span> › <span aria-current="page">Qui sommes-nous ?</span>
+    </nav>
+  </div>
+
+  <section class="section">
+    <div class="container grille grille--2">
+      <div>
+        <span class="eyebrow">Présentation</span>
+        <h1>Un intermédiaire de poids sur le marché du courtage</h1>
+        <p>
+          Avec plus de <b>{SITE.clientsAccompagnes} clients accompagnés</b> depuis 2010, {SITE.nom} se place
+          aujourd'hui comme un intermédiaire de poids sur le marché du courtage et vous accompagne dans la
+          mise en place de votre projet de financement.
+        </p>
+        <p>
+          De la constitution du dossier à la signature chez le notaire, nos experts sont à votre écoute pour
+          vous faire gagner du temps, et de l'argent : simplification de vos démarches et réelle optimisation
+          de vos solutions de financement.
+        </p>
+        <p>
+          <a class="btn btn--orange" href="/nos-offres/demande-d-une-etude-en-ligne/">Commencer votre étude</a>
+        </p>
+      </div>
+      <img src="/images/homepresentation.jpg" alt="L'équipe Crédit Taux Service en rendez-vous client" width="520" height="350" loading="lazy" style="border-radius: 12px; object-fit: cover;" />
+    </div>
+  </section>
+
+  <section class="section section--carte">
+    <div class="container">
+      <h2>Une collaboration fondée sur trois engagements</h2>
+      <div class="grille grille--3">
+        <article class="carte valeur">
+          <h3>Rigoureuse</h3>
+          <p>
+            Nous négocions le taux, l'assurance, l'exonération de pénalités… auprès de toutes les banques,
+            et proposons des solutions sur mesure pour chaque dossier.
+          </p>
+        </article>
+        <article class="carte valeur">
+          <h3>Réactive</h3>
+          <p>Avec un dossier complet, nous vous établissons une proposition dans les meilleurs délais.</p>
+        </article>
+        <article class="carte valeur">
+          <h3>Fructueuse</h3>
+          <p>
+            Disponibilité, honnêteté vis-à-vis de nos clients et partenaires, confidentialité des données :
+            des valeurs essentielles à notre performance.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Cinq agences de proximité</h2>
+      <p>
+        Nos courtiers vous reçoivent à
+        {AGENCES.map((a, i) => (
+          <>
+            <a href={`/courtier-immobilier-${a.slug}/`}>{a.ville}</a>{i < AGENCES.length - 2 ? ', ' : i === AGENCES.length - 2 ? ' et ' : ''}
+          </>
+        ))} — et notre bureau de Porto accompagne les projets au Portugal.
+      </p>
+    </div>
+  </section>
+
+  <CtaEtude />
+</Base>
+
+<style>
+  .valeur { border-top: 4px solid var(--orange); }
+  .valeur h3 { text-transform: uppercase; letter-spacing: 0.06em; color: var(--bleu); }
+</style>

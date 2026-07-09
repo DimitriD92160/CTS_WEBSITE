@@ -1,0 +1,104 @@
+---
+import { SITE } from '../data/site.js';
+const nav = [
+  {
+    label: 'Présentation',
+    href: '/presentation/qui-sommes-nous/',
+    sous: [
+      { label: 'Qui sommes-nous ?', href: '/presentation/qui-sommes-nous/' },
+      { label: "Qu'est-ce qu'un courtier ?", href: '/presentation/qu-est-ce-qu-un-courtier/' },
+      { label: 'Nos agences', href: '/nos-agences/' },
+    ],
+  },
+  {
+    label: 'Nos offres',
+    href: '/nos-offres/pret-credit-immobilier/',
+    sous: [
+      { label: 'Prêt / Crédit immobilier', href: '/nos-offres/pret-credit-immobilier/' },
+      { label: 'Assurance de prêt', href: '/nos-offres/assurance-de-pret/' },
+      { label: 'Rachat de crédits', href: '/nos-offres/rachat-de-credits/' },
+    ],
+  },
+  { label: 'Parrainage', href: '/parrainage/' },
+  { label: 'Recrutement', href: '/recrutement/' },
+  { label: 'Contact', href: '/contactez-nous/' },
+];
+---
+
+<header class="header">
+  <div class="container header__inner">
+    <a href="/" class="header__logo" aria-label={`${SITE.nom} — accueil`}>
+      <img src="/images/logo2018.png" alt={SITE.nom} width="180" height="54" />
+    </a>
+
+    <nav aria-label="Navigation principale">
+      <button class="header__burger" aria-expanded="false" aria-controls="menu-principal">
+        <span class="sr-only">Menu</span>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <ul id="menu-principal" class="header__menu">
+        {nav.map((item) => (
+          <li class={item.sous ? 'a-sous-menu' : ''}>
+            <a href={item.href}>{item.label}</a>
+            {item.sous && (
+              <ul class="sous-menu">
+                {item.sous.map((s) => (
+                  <li><a href={s.href}>{s.label}</a></li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+        <li>
+          <a class="btn btn--orange header__cta" href="/nos-offres/demande-d-une-etude-en-ligne/">Étude gratuite</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header { background: var(--carte); border-bottom: 1px solid var(--ligne); position: sticky; top: 0; z-index: 50; }
+  .header__inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; }
+  .header__logo img { display: block; width: 180px; height: auto; }
+  .header__menu { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .header__menu > li > a { display: block; padding: 10px 13px; text-decoration: none; font-weight: 600; font-size: 0.98rem; color: var(--encre); border-radius: 8px; }
+  .header__menu > li > a:hover { background: var(--fond); color: var(--bleu); }
+  .header__cta { padding: 10px 20px !important; font-size: 0.95rem !important; }
+  .header__burger { display: none; background: none; border: none; color: var(--encre); padding: 8px; cursor: pointer; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  .a-sous-menu { position: relative; }
+  .sous-menu {
+    position: absolute; top: 100%; left: 0; min-width: 240px; margin: 0; padding: 8px;
+    list-style: none; background: var(--carte); border: 1px solid var(--ligne);
+    border-radius: 10px; box-shadow: var(--ombre);
+    opacity: 0; visibility: hidden; transform: translateY(6px); transition: 0.15s ease;
+  }
+  .a-sous-menu:hover .sous-menu, .a-sous-menu:focus-within .sous-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+  .sous-menu a { display: block; padding: 9px 12px; border-radius: 7px; text-decoration: none; color: var(--texte); font-size: 0.95rem; }
+  .sous-menu a:hover { background: var(--fond); color: var(--bleu); }
+
+  @media (max-width: 900px) {
+    .header__burger { display: block; }
+    .header__menu {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 0;
+      background: var(--carte); border-bottom: 1px solid var(--ligne); padding: 10px 16px 18px;
+    }
+    .header__menu.ouvert { display: flex; }
+    .sous-menu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: none; padding-left: 16px; }
+    .header__cta { margin-top: 10px; text-align: center; }
+  }
+</style>
+
+<script>
+  const burger = document.querySelector('.header__burger');
+  const menu = document.getElementById('menu-principal');
+  burger?.addEventListener('click', () => {
+    const ouvert = menu?.classList.toggle('ouvert');
+    burger.setAttribute('aria-expanded', String(Boolean(ouvert)));
+  });
+</script>
