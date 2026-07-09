@@ -2,6 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../data/site.js';
+import '@fontsource-variable/bricolage-grotesque';
 import '../styles/global.css';
 
 interface Props {
@@ -61,6 +62,62 @@ const blocsJsonLd = [organisation, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ?
       <slot />
     </main>
     <Footer />
+
+    <script>
+      // Apparition au défilement (désactivée si prefers-reduced-motion)
+      const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const cibles = document.querySelectorAll('.reveal');
+      if (reduit || !('IntersectionObserver' in window)) {
+        cibles.forEach((el) => el.classList.add('visible'));
+      } else {
+        const obs = new IntersectionObserver(
+          (entrees) => {
+            for (const e of entrees) {
+              if (e.isIntersecting) {
+                e.target.classList.add('visible');
+                obs.unobserve(e.target);
+              }
+            }
+          },
+          { threshold: 0.15 }
+        );
+        cibles.forEach((el) => obs.observe(el));
+      }
+
+      // Compteurs animés
+      const compteurs = document.querySelectorAll<HTMLElement>('[data-compteur]');
+      if (compteurs.length && !reduit && 'IntersectionObserver' in window) {
+        const obsC = new IntersectionObserver((entrees) => {
+          for (const e of entrees) {
+            if (!e.isIntersecting) continue;
+            obsC.unobserve(e.target);
+            const el = e.target as HTMLElement;
+            const cible = Number(el.dataset.compteur);
+            const suffixe = el.dataset.suffixe ?? '';
+            const debut = performance.now();
+            const duree = 1400;
+            const tick = (t: number) => {
+              const p = Math.min((t - debut) / duree, 1);
+              const val = Math.round(cible * (1 - Math.pow(1 - p, 3)));
+              el.textContent = val.toLocaleString('fr-FR') + suffixe;
+              if (p < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          }
+        }, { threshold: 0.6 });
+        compteurs.forEach((el) => obsC.observe(el));
+      }
+
+      // Remplissage des curseurs (dégradé jusqu'au pouce)
+      const majPct = (r: HTMLInputElement) => {
+        const pct = ((Number(r.value) - Number(r.min)) / (Number(r.max) - Number(r.min))) * 100;
+        r.style.setProperty('--pct', `${pct}%`);
+      };
+      document.querySelectorAll<HTMLInputElement>('input[type="range"]').forEach((r) => {
+        majPct(r);
+        r.addEventListener('input', () => majPct(r));
+      });
+    </script>
   </body>
 </html>
 

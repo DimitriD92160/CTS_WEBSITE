@@ -8,21 +8,21 @@ const offres = [
   {
     titre: 'Prêt / Crédit immobilier',
     href: '/nos-offres/pret-credit-immobilier/',
-    image: '/images/negocierpret.jpg',
+    pictogramme: 'M3 21V11l9-7 9 7v10h-6v-6h-6v6H3z',
     texte:
       "Résidence principale, investissement locatif, construction ou renégociation : nous négocions le taux, l'assurance et les conditions auprès de toutes les banques.",
   },
   {
     titre: 'Assurance de prêt',
     href: '/nos-offres/assurance-de-pret/',
-    image: '/images/negocierassurance.jpg',
+    pictogramme: 'M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-4z',
     texte:
       "À garanties équivalentes, une assurance déléguée peut diviser le coût par deux. Nous comparons pour vous les meilleurs contrats du marché.",
   },
   {
     titre: 'Rachat de crédits',
     href: '/nos-offres/rachat-de-credits/',
-    image: '/images/negocierrachat.jpg',
+    pictogramme: 'M4 7h13l-3-3 1.5-1.5L21 8l-5.5 5.5L14 12l3-3H4V7zm16 10H7l3 3-1.5 1.5L3 16l5.5-5.5L10 12l-3 3h13v2z',
     texte:
       "Regroupez vos crédits en une seule mensualité adaptée à votre budget et retrouvez une capacité d'épargne.",
   },
@@ -38,40 +38,52 @@ const dateBareme = new Date(TAUX.dateMaj).toLocaleDateString('fr-FR', {
   description="Crédit Taux Service négocie pour vous les meilleurs taux : prêt immobilier, assurance de prêt et rachat de crédits. 5 agences dans l'Ouest. Étude gratuite sous 48 h."
 >
   <div class="hero">
-    <div class="container">
+    <div class="container hero__contenu">
       <span class="eyebrow">Courtier en prêts immobiliers depuis {SITE.anneesExperience} ans</span>
-      <h1>Nous négocions pour vous les meilleurs taux</h1>
+      <h1>
+        Votre taux,<br />
+        <span class="accent">négocié pied à pied.</span>
+      </h1>
       <p class="accroche">
         De la constitution du dossier à la signature chez le notaire, nos courtiers d'Angers, Cholet,
-        La Rochelle, Laval et Saumur vous font gagner du temps — et de l'argent.
+        La Rochelle, Laval et Saumur mettent toutes les banques en concurrence — vous gagnez du temps,
+        et de l'argent.
       </p>
       <div class="hero-actions">
         <a class="btn btn--orange" href="/nos-offres/demande-d-une-etude-en-ligne/">Étude gratuite sous 48 h</a>
-        <a class="btn btn--contour" href="#simulateur">Simuler mes mensualités</a>
+        <a class="btn btn--contour" href="#simulateur">Simuler mes mensualités ↓</a>
+      </div>
+      <div class="hero__badges">
+        <span class="badge-verre">★ {SITE.clientsAccompagnes} clients accompagnés</span>
+        <span class="badge-verre">0 € avant l'obtention de votre prêt</span>
+        <span class="badge-verre">5 agences dans l'Ouest</span>
       </div>
     </div>
+    <canvas class="hero__canvas" id="courbe-taux" aria-hidden="true"></canvas>
   </div>
 
   <section class="section section--carte" aria-label="Chiffres clés">
     <div class="container chiffres">
-      <p class="chiffre"><b>{SITE.clientsAccompagnes}</b><span>clients accompagnés</span></p>
-      <p class="chiffre"><b>5</b><span>agences de proximité</span></p>
-      <p class="chiffre"><b>{SITE.anneesExperience} ans</b><span>d'expérience du courtage</span></p>
-      <p class="chiffre"><b>0 €</b><span>avant l'obtention de votre prêt</span></p>
+      <p class="chiffre reveal"><b data-compteur="20000">20 000</b><span>clients accompagnés</span></p>
+      <p class="chiffre reveal" data-delai="1"><b data-compteur="5">5</b><span>agences de proximité</span></p>
+      <p class="chiffre reveal" data-delai="2"><b data-compteur={String(SITE.anneesExperience)}>{SITE.anneesExperience}</b><span>années d'expérience</span></p>
+      <p class="chiffre reveal" data-delai="3"><b>0 €</b><span>avant l'obtention de votre prêt</span></p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
       <span class="eyebrow">Nos offres</span>
-      <h2>Trois leviers pour optimiser votre financement</h2>
-      <div class="grille grille--3">
-        {offres.map((o) => (
-          <article class="carte offre">
-            <img src={o.image} alt="" width="360" height="200" loading="lazy" />
+      <h2>Trois leviers pour payer votre crédit moins cher</h2>
+      <div class="grille grille--3" style="margin-top: 34px;">
+        {offres.map((o, i) => (
+          <article class={`carte offre reveal`} data-delai={String(i)}>
+            <span class="offre__icone" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d={o.pictogramme} /></svg>
+            </span>
             <h3><a href={o.href}>{o.titre}</a></h3>
             <p>{o.texte}</p>
-            <a class="offre__lien" href={o.href}>En savoir plus →</a>
+            <span class="offre__lien" aria-hidden="true">En savoir plus →</span>
           </article>
         ))}
       </div>
@@ -80,13 +92,19 @@ const dateBareme = new Date(TAUX.dateMaj).toLocaleDateString('fr-FR', {
 
   <Simulateur />
 
-  <section class="section section--carte">
-    <div class="container">
-      <span class="eyebrow">Baromètre</span>
-      <h2>Taux constatés par nos courtiers</h2>
-      <div class="tbl-wrap" style="max-width: 560px;">
+  <section class="section section--nuit">
+    <div class="container barometre">
+      <div class="reveal">
+        <span class="eyebrow">Baromètre</span>
+        <h2>Taux constatés par nos courtiers</h2>
+        <p>
+          Chaque dossier est unique : ces taux indicatifs, hors assurance, sont constatés au
+          {' '}{dateBareme} selon les profils et nos banques partenaires. Le vôtre se négocie.
+        </p>
+        <a class="btn btn--orange" href="/nos-offres/demande-d-une-etude-en-ligne/" style="margin-top: 10px;">Obtenir mon taux personnalisé</a>
+      </div>
+      <div class="barometre__table reveal" data-delai="1">
         <table>
-          <caption class="sr-caption">Taux immobiliers constatés, hors assurance</caption>
           <thead><tr><th scope="col">Durée</th><th scope="col">Taux constaté*</th></tr></thead>
           <tbody>
             {TAUX.bareme.map((l) => (
@@ -94,24 +112,22 @@ const dateBareme = new Date(TAUX.dateMaj).toLocaleDateString('fr-FR', {
             ))}
           </tbody>
         </table>
+        <p class="note-legale" style="color: #7f99ad; padding: 0 18px 14px;">* Ne constitue pas une offre de crédit.</p>
       </div>
-      <p class="note-legale">
-        * Taux indicatifs hors assurance, constatés au {dateBareme} selon les profils et les banques partenaires.
-        Ils ne constituent pas une offre de crédit.
-      </p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
       <span class="eyebrow">Proximité</span>
-      <h2>Cinq agences dans l'Ouest, un courtier près de chez vous</h2>
-      <div class="grille grille--3">
-        {AGENCES.map((a) => (
-          <article class="carte">
+      <h2>Un courtier près de chez vous</h2>
+      <div class="grille grille--3" style="margin-top: 34px;">
+        {AGENCES.map((a, i) => (
+          <article class="carte agence reveal" data-delai={String(i % 3)}>
             <h3><a href={`/courtier-immobilier-${a.slug}/`}>Courtier à {a.ville}</a></h3>
+            <p class="agence__dep">{a.departement}</p>
             <p>{a.adresse}<br />{a.codePostal} {a.ville}</p>
-            <p><a href={`tel:+33${a.telephone.replace(/ /g, '').slice(1)}`}>{a.telephone}</a></p>
+            <p class="agence__tel">{a.telephone}</p>
           </article>
         ))}
       </div>
@@ -122,8 +138,10 @@ const dateBareme = new Date(TAUX.dateMaj).toLocaleDateString('fr-FR', {
     <div class="container">
       <span class="eyebrow">Partenaires</span>
       <h2>Nous consultons toutes les grandes banques</h2>
-      <ul class="partenaires">
-        {PARTENAIRES.map((p) => <li>{p}</li>)}
+    </div>
+    <div class="marquee" style="margin-top: 30px;">
+      <ul class="marquee__piste">
+        {[...PARTENAIRES, ...PARTENAIRES].map((p) => <li>{p}</li>)}
       </ul>
     </div>
   </section>
@@ -132,12 +150,107 @@ const dateBareme = new Date(TAUX.dateMaj).toLocaleDateString('fr-FR', {
 </Base>
 
 <style>
-  .offre img { border-radius: 8px; margin-bottom: 14px; object-fit: cover; width: 100%; }
-  .offre__lien { font-weight: 700; text-decoration: none; }
-  .partenaires { display: flex; flex-wrap: wrap; gap: 10px 14px; list-style: none; padding: 0; margin: 10px 0 0; }
-  .partenaires li {
-    border: 1px solid var(--ligne); border-radius: 999px; padding: 7px 16px;
-    font-size: 0.9rem; font-weight: 600; color: var(--texte-doux); background: var(--fond);
+  .hero__badges { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; position: relative; z-index: 1; }
+  .badge-verre {
+    display: inline-block; padding: 9px 18px; border-radius: 999px;
+    font-size: 0.88rem; font-weight: 600; color: #dcebf7;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   }
-  .sr-caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .offre { padding-top: 34px; }
+  .offre__icone {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 54px; height: 54px; border-radius: 16px; margin-bottom: 18px;
+    background: var(--degrade-orange); color: #241300;
+    box-shadow: 0 8px 22px rgba(243, 145, 0, 0.35);
+  }
+  .offre__lien { font-weight: 700; color: var(--bleu); }
+  .barometre { display: grid; grid-template-columns: 1.1fr 1fr; gap: 44px; align-items: center; }
+  .barometre__table { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--radius); overflow: hidden; }
+  .barometre__table th { color: #8fb2c9; border-color: rgba(255, 255, 255, 0.14); }
+  .barometre__table td { color: #d5e4ef; border-color: rgba(255, 255, 255, 0.1); }
+  .barometre__table b { color: var(--orange-vif); font-family: var(--display); font-size: 1.1rem; }
+  @media (max-width: 860px) { .barometre { grid-template-columns: 1fr; } }
+  .agence__dep { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--texte-doux); margin-top: -4px; }
+  .agence__tel { font-family: var(--display); font-weight: 700; color: var(--encre); }
 </style>
+
+<script>
+  // Courbe de taux animée du hero — dessinée en canvas, sans bibliothèque.
+  const canvas = document.getElementById('courbe-taux') as HTMLCanvasElement | null;
+  const reduitMouvement = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (canvas) {
+    const ctx = canvas.getContext('2d')!;
+    let largeur = 0, hauteur = 0, dpr = 1;
+
+    const points = 60;
+    const valeurs = Array.from({ length: points }, (_, i) => {
+      const t = i / (points - 1);
+      // courbe globalement descendante (les taux qu'on négocie), avec du relief
+      return 0.72 - 0.45 * t + 0.06 * Math.sin(t * 9) + 0.03 * Math.sin(t * 23 + 1.7);
+    });
+
+    function redimensionner() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      largeur = canvas.offsetWidth; hauteur = canvas.offsetHeight;
+      canvas.width = largeur * dpr; canvas.height = hauteur * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function dessiner(progression: number, pulsation: number) {
+      ctx.clearRect(0, 0, largeur, hauteur);
+      const n = Math.max(2, Math.floor(points * progression));
+      const px = (i: number) => (i / (points - 1)) * largeur;
+      const py = (v: number) => hauteur * (0.15 + v * 0.7);
+
+      // aire sous la courbe
+      const degrade = ctx.createLinearGradient(0, 0, 0, hauteur);
+      degrade.addColorStop(0, 'rgba(0, 158, 227, 0.28)');
+      degrade.addColorStop(1, 'rgba(0, 158, 227, 0)');
+      ctx.beginPath();
+      ctx.moveTo(0, hauteur);
+      for (let i = 0; i < n; i++) ctx.lineTo(px(i), py(valeurs[i]));
+      ctx.lineTo(px(n - 1), hauteur);
+      ctx.closePath();
+      ctx.fillStyle = degrade;
+      ctx.fill();
+
+      // trait
+      ctx.beginPath();
+      for (let i = 0; i < n; i++) i === 0 ? ctx.moveTo(px(i), py(valeurs[i])) : ctx.lineTo(px(i), py(valeurs[i]));
+      ctx.strokeStyle = 'rgba(122, 205, 255, 0.9)';
+      ctx.lineWidth = 2.5;
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+
+      // point final lumineux (orange)
+      const fx = px(n - 1), fy = py(valeurs[n - 1]);
+      const halo = ctx.createRadialGradient(fx, fy, 0, fx, fy, 26 + 6 * pulsation);
+      halo.addColorStop(0, 'rgba(243, 145, 0, 0.55)');
+      halo.addColorStop(1, 'rgba(243, 145, 0, 0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath(); ctx.arc(fx, fy, 26 + 6 * pulsation, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffa722';
+      ctx.beginPath(); ctx.arc(fx, fy, 5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    redimensionner();
+    window.addEventListener('resize', () => { redimensionner(); if (reduitMouvement) dessiner(1, 0.5); });
+
+    if (reduitMouvement) {
+      dessiner(1, 0.5);
+    } else {
+      const depart = performance.now();
+      const boucle = (t: number) => {
+        const ecoule = t - depart;
+        const progression = Math.min(ecoule / 2200, 1);
+        const pulsation = 0.5 + 0.5 * Math.sin(ecoule / 500);
+        dessiner(1 - Math.pow(1 - progression, 3), pulsation);
+        requestAnimationFrame(boucle);
+      };
+      requestAnimationFrame(boucle);
+    }
+  }
+</script>

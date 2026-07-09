@@ -62,7 +62,10 @@ const annee = new Date().getFullYear();
 </footer>
 
 <style>
-  .footer { background: var(--bleu-fonce); color: #b9cadb; margin-top: 64px; padding: 48px 0 28px; font-size: 0.93rem; }
+  .footer {
+    background: radial-gradient(700px 400px at 90% 0%, rgba(0, 158, 227, 0.12), transparent 55%), var(--bleu-nuit);
+    color: #b9cadb; margin-top: 0; padding: 56px 0 30px; font-size: 0.93rem;
+  }
   .footer a { color: #e4edf5; text-decoration: none; }
   .footer a:hover { color: var(--orange); }
   .footer__grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }

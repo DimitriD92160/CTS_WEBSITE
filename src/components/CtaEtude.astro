@@ -2,7 +2,7 @@
 import { SITE } from '../data/site.js';
 ---
 
-<section class="section section--bleu">
+<section class="section section--nuit cta-nuit">
   <div class="container cta-bande">
     <div>
       <h2>Votre étude de financement gratuite, sous 48 h</h2>
@@ -21,7 +21,15 @@ import { SITE } from '../data/site.js';
 </section>
 
 <style>
-  .cta-bande { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 26px; }
+  .cta-nuit { position: relative; overflow: hidden; }
+  .cta-nuit::before {
+    content: ''; position: absolute; inset: -60% -20%;
+    background: conic-gradient(from 0deg, transparent 0deg, rgba(243, 145, 0, 0.14) 60deg, transparent 130deg, rgba(0, 158, 227, 0.14) 220deg, transparent 300deg);
+    animation: rotation-cta 22s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes rotation-cta { to { transform: rotate(1turn); } }
+  .cta-bande { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 26px; }
   .cta-bande h2 { margin-bottom: 0.3em; }
   .cta-bande p { margin: 0; }
   .cta-bande__actions { display: flex; flex-wrap: wrap; gap: 14px; }
