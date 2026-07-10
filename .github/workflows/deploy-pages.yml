@@ -1,0 +1,58 @@
+# Déploiement de prévisualisation sur GitHub Pages
+# URL : https://dimitrid92160.github.io/CTS_WEBSITE/
+# Nécessite un dépôt public (ou un compte GitHub Pro pour un dépôt privé).
+
+name: Déploiement GitHub Pages
+
+on:
+  push:
+    branches: [claude/credit-taux-service-audit-k7qywt]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx astro build
+      # Le site est écrit pour être servi à la racine d'un domaine (comme en
+      # production sur credit-taux-service.fr). GitHub Pages le sert sous
+      # /CTS_WEBSITE/ : on réécrit donc les chemins absolus du build,
+      # uniquement pour cette prévisualisation.
+      - name: Adapter les chemins au sous-répertoire /CTS_WEBSITE/
+        run: |
+          find dist -name '*.html' -exec sed -i \
+            -e 's|href="/|href="/CTS_WEBSITE/|g' \
+            -e 's|src="/|src="/CTS_WEBSITE/|g' \
+            -e 's|url=/|url=/CTS_WEBSITE/|g' {} +
+          find dist -name '*.css' -exec sed -i 's|url(/|url(/CTS_WEBSITE/|g' {} +
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
