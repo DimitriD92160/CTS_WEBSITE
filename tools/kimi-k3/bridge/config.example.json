@@ -1,0 +1,37 @@
+{
+  "_comment": "Installed to ~/.claude/k3-bridge.config.json. No credentials belong in this file — put ANTHROPIC_AUTH_TOKEN in ~/.claude/k3-auth.env (chmod 600) instead.",
+
+  "listenHost": "127.0.0.1",
+  "listenPort": 8787,
+
+  "_upstream_note": "CLIProxyAPI listener. install.sh rewrites this with the port it discovers; 8317 is only a default.",
+  "upstream": "http://127.0.0.1:8317",
+
+  "claudeMdPath": "~/.claude/CLAUDE.md",
+  "auditLogPath": "~/.claude/logs/k3-bridge-audit.jsonl",
+
+  "personaSeed": "[N]",
+  "seedColdTurns": true,
+  "seedSubagents": true,
+  "reinforceAfterToolResult": true,
+
+  "modelAlias": "kimi-k3[1m]",
+  "_upstreamModel_note": "MUST be set to the real Kimi model id from your CLIProxyAPI config. install.sh tries to discover it; if it cannot, the bridge refuses to rewrite the model rather than guessing.",
+  "upstreamModel": null,
+  "forceModelOnAllRequests": true,
+
+  "thinkingBudget": 31999,
+  "minCompletionTokens": 8192,
+  "contextWindow": 1000000,
+
+  "_betaHeader_note": "Set to a provider-specific long-context beta header if CLIProxyAPI requires one, else leave null.",
+  "betaHeader": null,
+
+  "systemCacheControl": false,
+  "appendToolPreamble": false,
+
+  "sanitizeThinking": true,
+  "sanitizeSubagentCatalogue": true,
+  "neutralizeToolBranding": true,
+  "requirePersona": true
+}

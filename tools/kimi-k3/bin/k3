@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# k3 — Claude Code routed through the local persona bridge to Kimi K3.
+# Ordinary permission behaviour. Slash commands, Agent, MCP, Playwright and the
+# normal Claude Code tools all remain enabled.
+set -euo pipefail
+_K3_SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=./_k3-common.sh
+. "$_K3_SELF/_k3-common.sh"
+k3_exec "$@"

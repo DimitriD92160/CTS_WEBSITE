@@ -1,0 +1,97 @@
+#!/usr/bin/env expect -f
+#
+# pty-smoke.exp — drive a launcher inside a REAL pty/TUI (not -p print mode)
+# and assert on what comes back.
+#
+#   expect pty-smoke.exp <command> <prompt> <expect-regex> [timeout-seconds]
+#
+# Exit codes: 0 matched, 1 no match, 2 timeout, 3 spawn failure.
+
+if {$argc < 3} {
+    puts stderr "usage: pty-smoke.exp <command> <prompt> <expect-regex> \[timeout\]"
+    exit 3
+}
+
+set cmdline   [lindex $argv 0]
+set usermsg   [lindex $argv 1]
+set wantre    [lindex $argv 2]
+set timeout   [expr {$argc > 3 ? [lindex $argv 3] : 240}]
+
+# A real terminal, so the TUI renders rather than falling back to pipe mode.
+set env(TERM) "xterm-256color"
+set stty_init "rows 50 columns 200"
+
+log_user 0
+if {[catch {eval spawn -noecho [split $cmdline]} err]} {
+    puts stderr "spawn failed: $err"
+    exit 3
+}
+
+# Wait for the composer to be ready. The TUI draws a prompt box; different
+# releases draw it differently, so accept several shapes, then fall back to
+# a settle delay rather than failing outright.
+set ready 0
+expect {
+    -re {(?:│\s*>|╭─+╮|Try "|\? for shortcuts)} { set ready 1 }
+    -re {(?:error|Error|ENOENT|unreachable|not found)} {
+        puts stderr "launcher reported an error before the prompt appeared"
+        puts stderr $expect_out(buffer)
+        exit 1
+    }
+    timeout { set ready 0 }
+}
+if {!$ready} { sleep 3 }
+sleep 1
+
+# Type the message the way a human does, then submit.
+send -- $usermsg
+sleep 0.4
+send -- "\r"
+
+set transcript ""
+set matched 0
+expect {
+    -re $wantre {
+        set matched 1
+        append transcript $expect_out(buffer)
+    }
+    -re {(?:API Error|401 |403 |502 |503 |Connection error|upstream .* unreachable)} {
+        append transcript $expect_out(buffer)
+        puts stderr "--- transport error ---"
+        puts stderr $transcript
+        exit 1
+    }
+    timeout {
+        puts stderr "--- timeout after ${timeout}s ---"
+        puts stderr $transcript
+        exit 2
+    }
+    eof {
+        puts stderr "--- session ended before match ---"
+        puts stderr $transcript
+        exit 1
+    }
+}
+
+# Give the reply a moment to finish rendering, then capture the tail.
+set timeout 20
+expect {
+    -re {(?:│\s*>|\? for shortcuts)} { append transcript $expect_out(buffer) }
+    timeout {}
+}
+
+# Leave the TUI cleanly.
+send -- "\003"
+sleep 0.3
+send -- "\003"
+sleep 0.5
+catch { close }
+catch { wait }
+
+if {$matched} {
+    puts "MATCH: $wantre"
+    puts "--- transcript tail ---"
+    puts [string range $transcript end-3000 end]
+    exit 0
+}
+exit 1

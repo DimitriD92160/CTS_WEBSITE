@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# k3s — identical to k3, plus YOLO mode (permission prompts skipped).
+set -euo pipefail
+_K3_SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=./_k3-common.sh
+. "$_K3_SELF/_k3-common.sh"
+
+# Added once, and only if the user has not already passed it.
+for _arg in "$@"; do
+  if [[ "$_arg" == "--dangerously-skip-permissions" ]]; then
+    k3_exec "$@"
+  fi
+done
+K3_ARGS+=(--dangerously-skip-permissions)
+k3_exec "$@"
